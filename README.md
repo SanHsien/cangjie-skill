@@ -256,3 +256,7 @@ cangjie-skill/
 本倉庫 fork 自 [`kangarooking/cangjie-skill`](https://github.com/kangarooking/cangjie-skill)，現行授權為 MIT（上游 2026-08 從 AGPL 改來；本線 overlay 同步以 MIT 發佈）。產品 `SKILL.md`、方法論、提取器與模板為上游原作。完整標示見 [`LICENSE`](LICENSE) 與 [`NOTICE`](NOTICE.md)。
 
 本 fork 的維護變更記在 [`CHANGELOG.md`](CHANGELOG.md)；與上游的關係與差異見 [`FORK.md`](FORK.md)。
+
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)
