@@ -268,3 +268,8 @@ agent/deepseek-harness-release d0d0ed4、codex/official-site-redesign 0b5ef4a �
 reviewed_through=a28de55ba881b9928956a55048f743f7a9e3b23e，PR 41 → **42**，issue 維持 **30**。
 
 水位代表已審，並不代表採用或上游已合併。
+
+## 2026-12-25：官網改版 commit 與 PR #44 審查
+
+- `9ebc23b`（官網改版）與 PR #44（registry 條目）都不採用：只動本 fork 沒有的 `website/`、`registry/` 與其部署 workflow。逐項證據見 [`DECISIONS.md`](DECISIONS.md)。
+- 水位：reviewed_through=9ebc23b8733eca03b62d61e455a0dd1493828d1c，PR 43 → **44**，issue 維持 **30**。

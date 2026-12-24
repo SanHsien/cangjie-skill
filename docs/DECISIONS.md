@@ -337,3 +337,12 @@ release branches 的 heads 未變。故 commit watermark 不變，PR watermark 4
 
 **決定**：兩處改成指向階段 1.6 的軟預算，並說明未晉級單元留在路由入口下。屬已記錄的 fork 產品修正（2026-08-30 採用晉級門時漏改的尾巴）。
 來源：2026-11-22 prompt audit 第 3 批（cangjie-skill，2 則 H）。**重審條件**：上游調整晉級門預算時一併重看。
+
+## 2026-12-25：上游網站改版 commit 與 PR #44 審查（`a28de55`..`9ebc23b`）
+
+| 對象 | 判定 | 可驗證理由 | 重審條件 |
+| --- | --- | --- | --- |
+| `9ebc23b` feat(website)（82 檔，+8586／−544） | **不採用** | 扣掉 `website/` 只剩 `.github/workflows/deploy-pages.yml`、`registry-check.yml` 兩檔（+9／−1），內容是官網網域、Cloudflare Pages 條件與微信 QR 圖路徑。本 fork 沒有 `website/`、`registry/`，也沒有這兩個 workflow（`git ls-tree -r --name-only HEAD -- registry website .github/workflows` 實查）；沒有動到 `SKILL.md`、方法論或驗證腳本。 | 本 fork 決定自建網站或登錄目錄。 |
+| PR #44 文書查（open，head `d83a2657c03520cae7a4fce644c656cdff5023da`） | **不採用** | 只新增 `registry/wenshucha-case-research/entry.yaml`（+20）並改 `website/src/lib/catalog.test.ts` 的計數（+3／−3），兩層在本 fork 都不存在；與 PR #42、#43 同一判準。 | 同上。 |
+
+issue #30 以上沒有新項目。水位：commit → `9ebc23b`，PR 43 → 44，issue 維持 30（完整 SHA：`9ebc23b8733eca03b62d61e455a0dd1493828d1c`）。本輪沒有產品檔變更。
