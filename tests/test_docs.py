@@ -89,10 +89,10 @@ def test_skill_path_checker_flags_missing_reference(tmp_path: Path) -> None:
     assert "methodology/missing-file.md" in problems[0]
 
 
-def test_ci_covers_python_314() -> None:
+def test_ci_runs_only_on_windows_with_oldest_and_newest_python() -> None:
     workflow = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-    assert '"3.14"' in workflow
-    assert "windows / py3.14" in workflow
+    assert 'python-version: ["3.9", "3.14"]' in workflow
+    assert re.findall(r"runs-on: (\S+)", workflow) == ["windows-latest"]
 
 
 def test_star_history_workflow_is_gated_to_upstream() -> None:
@@ -224,10 +224,12 @@ def test_tool_config_matches_ci_flags() -> None:
     """pyproject 存在的理由是讓本機裸跑等同 CI；漂移了就等於本機檢查失去意義。"""
     pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    gate = (ROOT / "tools" / "dev_check.ps1").read_text(encoding="utf-8")
+    assert "tools/dev_check.ps1" in ci
     assert 'target-version = "py39"' in pyproject
-    assert "--target-version py39" in ci
+    assert '"--target-version", "py39"' in gate
     assert 'select = ["E9", "F"]' in pyproject
-    assert "--select E9,F" in ci
+    assert '"--select", "E9,F"' in gate
     # Not a distributable package: a [project] table would invite `pip install .`.
     # Match table headers at line start -- the file mentions both names in a comment.
     assert not re.search(r"^\[project\]", pyproject, re.M)
