@@ -4,7 +4,7 @@
 - Review baseline: `4453b34f6580097fd86de858b364dea551d49341`
 - Remediation: 2026-08-27 fork-local overlay；2026-08-28 跟上游 MIT（不回貢）
 - Upstream reviewed through: `5f03a4cd8b521673f7a67ca6279330ec943bb369`
-- Primary environment: Windows 11、PowerShell、Python 3.14（本機 gate 與 CI Windows job）；Ubuntu CI 補 3.9–3.14
+- Primary environment: Windows 11、PowerShell、Python 3.14；CI 在 Windows 跑 3.9 與 3.14
 - Status: 維護骨架可用。R-01～R-05 已在 2026-08-27 修。R-06 於 2026-08-28 改為跟 MIT（仍不跟英文預設 README／日文／宣傳）。R-07（star-history 因 `git push` 不關 checkout credentials）接受。
 
 ## 結論

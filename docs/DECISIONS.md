@@ -346,3 +346,9 @@ release branches 的 heads 未變。故 commit watermark 不變，PR watermark 4
 | PR #44 文書查（open，head `d83a2657c03520cae7a4fce644c656cdff5023da`） | **不採用** | 只新增 `registry/wenshucha-case-research/entry.yaml`（+20）並改 `website/src/lib/catalog.test.ts` 的計數（+3／−3），兩層在本 fork 都不存在；與 PR #42、#43 同一判準。 | 同上。 |
 
 issue #30 以上沒有新項目。水位：commit → `9ebc23b`，PR 43 → 44，issue 維持 30（完整 SHA：`9ebc23b8733eca03b62d61e455a0dd1493828d1c`）。本輪沒有產品檔變更。
+
+## 2026-12-26：CI 只在 Windows 跑
+
+維護者只使用 Windows（2026-12-22 決定不維護 macOS 與 Linux）。Linux 測試矩陣已移除，Windows 用最低版 Python 3.9 與最新版 3.14 各跑一次 `tools/dev_check.ps1`；中間版本不再逐一測。上面或下面仍提到 Ubuntu 的舊決定只供追溯。CodeQL、上游檢查與相依檢查留在 Linux runner，因為它們與平台無關。
+
+**重審條件**：要在 Linux 或 macOS 上實際使用時。
